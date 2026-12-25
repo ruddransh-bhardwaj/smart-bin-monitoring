@@ -1,0 +1,19 @@
+﻿# Environment & Secrets
+.env
+.env.*
+*.pem
+firebase-credentials.json
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Node / React
+node_modules/
+dist/
+
+# Flutter
+mobile-app/build/
+mobile-app/.dart_tool/
