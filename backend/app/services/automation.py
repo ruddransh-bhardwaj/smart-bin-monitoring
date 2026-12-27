@@ -38,6 +38,7 @@ def create_alert_if_not_active(
             "message": message,
         },
     ).mappings().first()
+
     return dict(row) if row else None
 
 
@@ -56,7 +57,9 @@ def resolve_alerts_by_type(db: Session, bin_id: str, alert_types: List[str]) -> 
         )
 
 
-def auto_create_task_for_bin(db: Session, bin_id: str, priority: str = "critical") -> Optional[dict]:
+def auto_create_task_for_bin(
+    db: Session, bin_id: str, priority: str = "critical"
+) -> Optional[dict]:
     active_task = db.execute(
         text("""
             SELECT task_id FROM collection_tasks
@@ -155,6 +158,7 @@ def evaluate_sensor_events(
             """),
             {"bin_id": bin_id},
         ).first()
+
         if collected_task:
             verified_task_id = collected_task[0]
             db.execute(
@@ -192,7 +196,9 @@ def evaluate_sensor_events(
     }
 
 
-def handle_sensor_fault(db: Session, device_id: str, bin_id: str, details: str) -> Optional[dict]:
+def handle_sensor_fault(
+    db: Session, device_id: str, bin_id: str, details: str
+) -> Optional[dict]:
     now = datetime.now(timezone.utc)
     db.execute(
         text("""
